@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دانلود ویدیوی یوتیوب</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#171a21;
+    --accent:#ff3b3b;
+    --accent-hover:#ff5757;
+    --text:#eaeaea;
+    --muted:#9aa0a6;
+    --border:#2a2e37;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at top, #1b1e26, var(--bg));
+    font-family:'Vazirmatn', Tahoma, sans-serif;
+    color:var(--text);
+    padding:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:36px;
+    width:100%;
+    max-width:520px;
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+  }
+  h1{
+    font-size:22px;
+    margin:0 0 6px;
+    text-align:center;
+  }
+  p.sub{
+    text-align:center;
+    color:var(--muted);
+    margin:0 0 24px;
+    font-size:14px;
+  }
+  .settings{
+    margin-bottom:20px;
+    padding:12px;
+    background:#0f1115;
+    border:1px solid var(--border);
+    border-radius:10px;
+  }
+  .settings summary{
+    cursor:pointer;
+    font-size:12px;
+    color:var(--muted);
+    user-select:none;
+  }
+  .settings-body{
+    margin-top:10px;
+    display:flex;
+    gap:8px;
+  }
+  .settings input{
+    flex:1;
+    background:#171a21;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px 10px;
+    color:var(--text);
+    font-size:12px;
+    direction:ltr;
+    text-align:left;
+  }
+  .settings button{
+    padding:8px 14px;
+    font-size:12px;
+    width:auto;
+  }
+  .input-group{
+    display:flex;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  input[type=text]{
+    flex:1;
+    background:#0f1115;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 16px;
+    color:var(--text);
+    font-size:14px;
+    outline:none;
+    transition:border .2s;
+    direction:ltr;
+    text-align:left;
+  }
+  input[type=text]:focus{border-color:var(--accent);}
+  select{
+    background:#0f1115;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:14px 10px;
+    color:var(--text);
+    font-size:14px;
+  }
+  button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:var(--accent);
+    color:#fff;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s, transform .1s;
+  }
+  button:hover{background:var(--accent-hover);}
+  button:active{transform:scale(.98);}
+  button:disabled{background:#4a4a4a;cursor:not-allowed;}
+  .status{
+    margin-top:18px;
+    font-size:13px;
+    text-align:center;
+    min-height:20px;
+    color:var(--muted);
+  }
+  .status.error{color:#ff6b6b;}
+  .status.ok{color:#4ade80;}
+  .note{
+    margin-top:24px;
+    padding:14px;
+    background:#0f1115;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.9;
+  }
+  .note b{color:var(--text);}
+  .server-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:16px;
+    font-size:12px;
+    color:var(--muted);
+    justify-content:center;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#666;
+    transition:background .3s;
+    flex-shrink:0;
+  }
+  .dot.online{background:#4ade80;}
+  .dot.offline{background:#ff6b6b;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>📥 دانلود ویدیوی یوتیوب</h1>
+  <p class="sub">لینک ویدیو رو پیست کن، فرمت رو انتخاب کن و دانلود بزن</p>
+
+  <details class="settings">
+    <summary>⚙️ تنظیم آدرس سرور بک‌اند</summary>
+    <div class="settings-body">
+      <input type="text" id="apiUrlInput" placeholder="https://your-backend.onrender.com" />
+      <button id="saveApiBtn">ذخیره</button>
+    </div>
+  </details>
+
+  <div class="server-row">
+    <span class="dot" id="statusDot"></span>
+    <span id="serverStatus">در حال بررسی اتصال به سرور...</span>
+  </div>
+
+  <div class="input-group">
+    <input type="text" id="urlInput" placeholder="https://www.youtube.com/watch?v=..." />
+    <select id="formatSelect">
+      <option value="video">ویدیو (mp4)</option>
+      <option value="audio">فقط صدا (mp3)</option>
+    </select>
+  </div>
+
+  <button id="downloadBtn">دانلود</button>
+  <div class="status" id="statusMsg"></div>
+
+  <div class="note">
+    <b>راهنما:</b><br>
+    این صفحه فقط فرانت‌انده و روی GitHub Pages میزبانی می‌شه. برای کارکردن،
+    باید بک‌اند (server.py) رو روی یک سرویس مثل Render دیپلوی کرده باشید و
+    آدرسش رو بالا در «تنظیم آدرس سرور» وارد و ذخیره کنید. بعدش دانلود مستقیم
+    توی مرورگر شما شروع می‌شه.
+  </div>
+</div>
+
+<script>
+let API_URL = localStorage.getItem('ytdl_api_url') || '';
+const dot = document.getElementById('statusDot');
+const serverStatus = document.getElementById('serverStatus');
+const statusMsg = document.getElementById('statusMsg');
+const btn = document.getElementById('downloadBtn');
+const urlInput = document.getElementById('urlInput');
+const formatSelect = document.getElementById('formatSelect');
+const apiUrlInput = document.getElementById('apiUrlInput');
+const saveApiBtn = document.getElementById('saveApiBtn');
+
+apiUrlInput.value = API_URL;
+
+saveApiBtn.addEventListener('click', () => {
+  API_URL = apiUrlInput.value.trim().replace(/\/$/, '');
+  localStorage.setItem('ytdl_api_url', API_URL);
+  setStatus('آدرس سرور ذخیره شد', 'ok');
+  checkServer();
+});
+
+async function checkServer(){
+  if(!API_URL){
+    dot.className = "dot offline";
+    serverStatus.textContent = "آدرس سرور بک‌اند تنظیم نشده";
+    return false;
+  }
+  try{
+    const res = await fetch(API_URL + "/health", {method:"GET"});
+    if(res.ok){
+      dot.className = "dot online";
+      serverStatus.textContent = "سرور متصل است ✅";
+      return true;
+    }
+  }catch(e){}
+  dot.className = "dot offline";
+  serverStatus.textContent = "اتصال به سرور برقرار نشد";
+  return false;
+}
+checkServer();
+setInterval(checkServer, 8000);
+
+btn.addEventListener('click', async () => {
+  const url = urlInput.value.trim();
+  const format = formatSelect.value;
+
+  if(!API_URL){
+    setStatus("اول آدرس سرور بک‌اند رو در بخش تنظیمات وارد کنید", "error");
+    return;
+  }
+  if(!url){
+    setStatus("لطفاً یک لینک یوتیوب وارد کنید", "error");
+    return;
+  }
+  if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(url)){
+    setStatus("لینک وارد شده معتبر به نظر نمی‌رسد", "error");
+    return;
+  }
+
+  btn.disabled = true;
+  setStatus("در حال دانلود... ممکنه ۱۰ تا ۶۰ ثانیه طول بکشه", "");
+
+  try{
+    const res = await fetch(API_URL + "/download", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({url, format})
+    });
+
+    if(!res.ok){
+      let errMsg = "دانلود ناموفق بود";
+      try{
+        const data = await res.json();
+        errMsg = data.error || errMsg;
+      }catch(e){}
+      setStatus("خطا: " + errMsg, "error");
+      return;
+    }
+
+    // فایل رو به‌صورت blob بگیر و دانلودش کن
+    const blob = await res.blob();
+    const disposition = res.headers.get('Content-Disposition') || '';
+    let filename = 'video';
+    const match = disposition.match(/filename="?([^"]+)"?/);
+    if(match) filename = decodeURIComponent(match[1]);
+
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setStatus("✅ دانلود کامل شد: " + filename, "ok");
+  }catch(e){
+    setStatus("خطا در ارتباط با سرور", "error");
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+function setStatus(msg, type){
+  statusMsg.textContent = msg;
+  statusMsg.className = "status" + (type ? " " + type : "");
+}
+</script>
+
+</body>
+</html>
