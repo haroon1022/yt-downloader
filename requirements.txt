@@ -1,4 +1,2 @@
-flask
-flask-cors
+streamlit
 yt-dlp
-gunicorn
