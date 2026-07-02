@@ -37,6 +37,16 @@ if download_clicked:
                     "noplaylist": True,
                     "quiet": True,
                     "no_warnings": True,
+                    # روی هاست‌های ابری، یوتیوب کلاینت وب رو بیشتر مسدود می‌کنه؛
+                    # کلاینت‌های اندروید/آی‌او‌اس معمولاً محدودیت کمتری دارن
+                    "extractor_args": {
+                        "youtube": {
+                            "player_client": ["android", "ios", "web"],
+                        }
+                    },
+                    "http_headers": {
+                        "User-Agent": "com.google.android.youtube/19.09.37 (Linux; U; Android 14) gzip",
+                    },
                 }
 
                 if fmt == "فقط صدا (mp3)":
